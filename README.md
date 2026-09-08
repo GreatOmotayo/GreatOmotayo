@@ -55,6 +55,28 @@ Every control was independently validated post-deployment against live infrastru
 
 ---
 
+### ☸️ AKS Container Platform with GitOps Delivery
+
+**AKS · Kubernetes · Cilium · ArgoCD · Helm · Workload Identity · Terraform · GitHub Actions · k6 · Velero**
+
+A private AKS cluster running a two-service application — an API and a queue-driven worker — fully GitOps-managed through ArgoCD, with autoscaling validated under real load and every stored credential eliminated in favor of Workload Identity.
+
+The environment implements:
+
+* Private AKS control plane, reached only through a single locked-down access point
+* Zero stored credentials anywhere — every workload authenticates through Workload Identity; CI through OIDC federated credentials
+* GitOps delivery via ArgoCD's App-of-Apps pattern — the entire cluster's workload state reconstructs from Git, including automatic self-heal from manual drift
+* HPA and Cluster Autoscaler, both validated against a real k6 load test, not just configured and assumed correct
+* NetworkPolicy enforcement via Cilium's eBPF data plane, proven with a 7-test deny-and-verify suite — actual blocked traffic, not just written rules
+* Chaos testing — a pod force-killed mid-job, and a live node drained under load, both with real recovery confirmed
+* Velero backup and Trivy image scanning, both integrated into the actual delivery pipeline
+
+This project was originally built on a fully private architecture — private endpoints on every backend service, a dedicated Firewall and Bastion — and later rebuilt for cost reasons, removing that layer deliberately and documenting exactly what was traded away rather than describing the cheaper version as an equivalent. One debugging thread in particular is worth calling out on its own: a Load Balancer that silently stopped routing all traffic to a fully healthy backend, traced back to a health probe request the Ingress Controller correctly rejected — invisible from inside the cluster, since every pod and NetworkPolicy involved was genuinely fine the whole time.
+
+**→ [View the AKS Container Platform repository](https://github.com/GreatOmotayo/azure-aks-container-platform)**
+
+---
+
 ### 💰 Automated Azure Cost Governance & Waste Detection
 
 **Azure Policy · Azure Resource Graph · Azure Functions · Cost Management · Managed Identity · Terraform · FinOps**
@@ -192,7 +214,6 @@ Upcoming work includes:
 
 * 📊 Full Azure Observability and Incident Response
 * 🚀 Highly Available and Auto-Scaling Application Platform
-* ☸️ AKS / Kubernetes Platform Engineering
 * 🛡️ Automated Cloud Security and Compliance
 * 🌍 Disaster Recovery and Multi-Region Architecture
 
