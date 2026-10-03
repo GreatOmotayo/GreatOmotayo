@@ -77,6 +77,26 @@ This project was originally built on a fully private architecture — private en
 
 ---
 
+### 📊 Full Observability Stack with SLO-Driven Alerting
+
+**Application Insights · Log Analytics · Prometheus · Grafana · ArgoCD · Workload Identity · Terraform · KQL · PromQL**
+
+A hybrid observability platform for the AKS Container Platform above — Application Insights and Log Analytics for application telemetry, Prometheus and Grafana for cluster telemetry — built around real Service Level Objectives and a genuine, timed incident response, not just dashboards.
+
+The environment implements:
+
+* Four Golden Signals dashboard, defined as code (Grafonnet, not a UI export), querying both Azure Monitor and Prometheus side by side through a single Grafana instance
+* Two SLOs (99.5% availability, p95 latency under 300ms) with calculated 30-day error budgets
+* Multi-window, multi-burn-rate alerting modeled on Google's published SRE methodology — a fast and slow window must both breach before paging, with a separate lower-urgency ticket tier, rather than a single static threshold
+* Every identity authenticated through Workload Identity, including Grafana's own dedicated, least-privilege identity for querying Log Analytics and reading its admin credentials from Key Vault
+* A real, self-induced incident: a deliberately injected partial failure, a fired alert, a timed runbook execution, and a written postmortem with real alert-to-acknowledgment and acknowledgment-to-mitigation intervals
+
+Deploying this surfaced a long chain of genuinely distinct failures worth naming rather than smoothing over: a CSI volume source silently expecting a nested object instead of a boolean, ArgoCD reliably reporting "Synced" while specific nested CRD fields quietly failed to propagate, an Azure AD identity's client ID going stale after an infrastructure recreation with no loud failure anywhere to flag it, and — the one that took longest to isolate — Application Insights exposing two entirely different table schemas depending on which Azure resource a query is scoped to, with identical-looking KQL failing against one and succeeding against the other. Each is documented with its exact error text and root cause, not just the fix.
+
+**→ [View the Observability Stack repository](https://github.com/GreatOmotayo/azure-aks-observability-platform)**
+
+---
+
 ### 💰 Automated Azure Cost Governance & Waste Detection
 
 **Azure Policy · Azure Resource Graph · Azure Functions · Cost Management · Managed Identity · Terraform · FinOps**
@@ -212,7 +232,6 @@ I'm continuing to expand the portfolio from individual infrastructure capabiliti
 
 Upcoming work includes:
 
-* 📊 Full Azure Observability and Incident Response
 * 🚀 Highly Available and Auto-Scaling Application Platform
 * 🛡️ Automated Cloud Security and Compliance
 * 🌍 Disaster Recovery and Multi-Region Architecture
