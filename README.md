@@ -77,6 +77,35 @@ This project was originally built on a fully private architecture — private en
 
 ---
 
+### ☸️ Enterprise Azure Kubernetes Platform: Infrastructure, Observability & Application Monitoring
+
+**Azure Kubernetes Service (AKS) · Terraform · Helm · Azure CNI · Calico · Workload Identity · Key Vault · PostgreSQL · Azure Monitor · Prometheus · Grafana · Application Insights**
+
+An end-to-end Azure Kubernetes platform built with Terraform and AKS, hosting a containerized Node.js ecommerce microservices application. The project brings together cloud infrastructure, Kubernetes workload management, identity integration, secure configuration, ingress traffic management, and application and infrastructure observability.
+
+The environment implements:
+
+* Terraform-managed Azure infrastructure, including networking, AKS, managed identities, container registry, monitoring and supporting resources.
+* AKS networking using Azure CNI Overlay and Calico network policies.
+* Separate system and user node pools, with workload autoscaling.
+* Microsoft Entra ID integration, Azure RBAC and workload identity for Kubernetes workloads.
+* Azure Key Vault Secrets Provider integration for securely delivering application secrets to workloads.
+* Azure Database for PostgreSQL Flexible Server with private network connectivity and separate databases for the ecommerce microservices.
+* Helm-based deployment of five Node.js microservices: products, cart, orders, payment and checkout.
+* F5 NGINX Ingress Controller for external application traffic routing.
+* cert-manager and Let's Encrypt integration for automated TLS certificate provisioning.
+* Container Insights and Log Analytics for Kubernetes logs and operational visibility.
+* Azure Managed Prometheus and Azure Managed Grafana for Kubernetes metrics and workload monitoring.
+* Application Insights integration using OpenTelemetry for application requests, dependencies and exceptions.
+* Separate Grafana dashboards for AKS workload operations and ecommerce application performance.
+* Prometheus-based Kubernetes alert rules and Azure Monitor alerts for application availability, latency and dependency failures.
+
+The project was built and validated against deployed Azure infrastructure, including Kubernetes workload health, database connectivity, ingress routing, TLS certificate issuance, telemetry collection, dashboards and alert behavior.
+
+**→ [View the Azure Kubernetes Platform repository](https://github.com/GreatOmotayo/azure-kubernetes-platform)**
+
+---
+
 ### 📊 Full Observability Stack with SLO-Driven Alerting
 
 **Application Insights · Log Analytics · Prometheus · Grafana · ArgoCD · Workload Identity · Terraform · KQL · PromQL**
